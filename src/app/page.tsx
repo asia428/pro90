@@ -1,103 +1,73 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      
+      {/* Navbar */}
+      <header className="flex items-center justify-between px-8 py-4 bg-white shadow-md">
+        <h1 className="text-2xl font-bold">DailyBlog</h1>
+        <nav className="hidden md:flex space-x-6 font-medium">
+          <Link href="/" className="hover:text-blue-600">Home</Link>
+          <Link href="/categories" className="hover:text-blue-600">Categories</Link>
+          <Link href="/about" className="hover:text-blue-600">About</Link>
+          <Link href="/contact" className="hover:text-blue-600">Contact</Link>
+        </nav>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* Hero Section */}
+      <section className="text-center px-8 py-20">
+        <h2 className="text-5xl font-extrabold mb-6">Welcome to DailyBlog</h2>
+        <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          Stay updated with the latest articles on technology, lifestyle, and creativity.
+          Explore inspiring stories, tips, and guides written by professionals.
+        </p>
+      </section>
+
+      {/* Blog Posts Section */}
+      <section className="px-8 pb-20 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Blog Card 1 */}
+        <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+          <img 
+            src="https://images.unsplash.com/photo-1522199755839-a2bacb67c546" 
+            alt="Tech" 
+            className="w-full h-48 object-cover"
+          />
+          <div className="p-6 space-y-3">
+            <h3 className="text-xl font-bold">The Future of Tech</h3>
+            <p className="text-gray-600">Exploring AI, Web3, and next-gen innovations that will shape tomorrow.</p>
+            <button className="text-blue-600 font-semibold hover:underline">Read More →</button>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+
+        {/* Blog Card 2 */}
+        <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+          <img 
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" 
+            alt="Lifestyle" 
+            className="w-full h-48 object-cover"
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
+          <div className="p-6 space-y-3">
+            <h3 className="text-xl font-bold">Healthy Lifestyle Habits</h3>
+            <p className="text-gray-600">Simple tips to improve your daily routine and boost productivity.</p>
+            <button className="text-blue-600 font-semibold hover:underline">Read More →</button>
+          </div>
+        </div>
+
+        {/* Blog Card 3 */}
+        <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+          <img 
+            src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2" 
+            alt="Creativity" 
+            className="w-full h-48 object-cover"
           />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+          <div className="p-6 space-y-3">
+            <h3 className="text-xl font-bold">Unlocking Creativity</h3>
+            <p className="text-gray-600">How to spark creativity and bring your best ideas to life.</p>
+            <button className="text-blue-600 font-semibold hover:underline">Read More →</button>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
